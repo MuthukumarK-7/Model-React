@@ -9,7 +9,7 @@ const app = express();
 app.use(bodyParser.json());
 app.use(cors());
 
-mongoose.connect('mongodb://localhost:27017/booksdb')
+mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/booksdb')
     .then(() => console.log('MongoDB connected'))
     .catch(err => console.error('MongoDB connection error:', err));
 
@@ -116,6 +116,8 @@ app.delete('/api/stud/:id', async (req, res) => {
 });
 
 
-app.listen(5000, () => {
-    console.log('Server running on port 5000');
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log('Server running on port ' + PORT);
 });
