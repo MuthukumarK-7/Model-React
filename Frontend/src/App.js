@@ -26,7 +26,7 @@ function App() {
     try {
 
       const response = await axios.get(
-        "http://localhost:5000/api/stud"
+        "https://student-management-api-jl2c.onrender.com/api/stud"
       );
 
       setBooks(response.data);
@@ -43,7 +43,7 @@ function App() {
     try {
 
       const response = await axios.post(
-        "http://localhost:5000/api/stud",
+        "https://student-management-api-jl2c.onrender.com/api/stud",
         {
           name: formData.addName,
           regNumber: formData.addRegNumber,
@@ -95,7 +95,7 @@ function App() {
       updateData.dept = formData.updateDept;
     }
     const response = await axios.put(
-      `http://localhost:5000/api/stud/${formData.updateId}`,
+      `https://student-management-api-jl2c.onrender.com/api/stud/${formData.updateId}`,
       updateData
     );
     console.log(response.data);
@@ -129,7 +129,7 @@ function App() {
     try {
 
       const response = await axios.delete(
-        `http://localhost:5000/api/stud/${formData.deleteId}`
+        `https://student-management-api-jl2c.onrender.com/api/stud/${formData.deleteId}`
       );
 
       console.log(response.data);
